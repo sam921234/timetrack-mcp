@@ -26,7 +26,11 @@ def log_time(
         employee_name, project, entry_date, hours, description
     )
 
-
+@mcp.tool
+def list_all_entries() -> list[dict]:
+    """List all time entries stored in the database."""
+    return db.list_all_entries()
+    
 @mcp.tool
 def get_timesheet(
     employee_name: str,
@@ -52,6 +56,10 @@ def list_projects() -> list[str]:
     """List all projects that have time entries."""
     return db.list_projects()
 
+@mcp.tool
+def list_all_entries() -> list[dict]:
+    """List all time entries stored in the database."""
+    return db.list_all_entries()
 
 @mcp.resource("timesheet://projects")
 def known_projects() -> list[str]:
