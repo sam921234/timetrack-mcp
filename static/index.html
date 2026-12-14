@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TimeTrack - Employee Time Tracker</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>TimeTrack</h1>
+        <p>Employee Time Tracking Dashboard</p>
+    </header>
+
+    <main>
+
+        <!-- Section 1: Add a new time entry -->
+        <section class="card">
+
+            <h2>Log Working Hours</h2>
+
+            <form id="timeEntryForm">
+
+                <div class="form-group">
+                    <label for="employee_name">Employee Name</label>
+                    <input
+                        type="text"
+                        id="employee_name"
+                        name="employee_name"
+                        placeholder="Enter employee name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="project">Project</label>
+                    <input
+                        type="text"
+                        id="project"
+                        name="project"
+                        placeholder="Enter project name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="entry_date">Date</label>
+                    <input
+                        type="date"
+                        id="entry_date"
+                        name="entry_date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="hours">Hours Worked</label>
+                    <input
+                        type="number"
+                        id="hours"
+                        name="hours"
+                        min="0.1"
+                        step="0.1"
+                        placeholder="Enter hours"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe the work completed"
+                    ></textarea>
+                </div>
+
+                <button type="submit">Save Time Entry</button>
+
+            </form>
+
+            <p id="formMessage"></p>
+
+        </section>
+
+
+        <!-- Section 2: Project summary -->
+        <section class="card">
+
+            <h2>Project Summary</h2>
+
+            <div id="projectSummary">
+                <p>Project summaries will appear here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- Section 3: All employee time entries -->
+        <section class="card">
+
+            <h2>All Time Entries</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Project</th>
+                            <th>Date</th>
+                            <th>Hours</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="entriesTableBody">
+                        <tr>
+                            <td colspan="5">Loading entries...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
